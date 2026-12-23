@@ -1034,12 +1034,12 @@ function applyTheme(name) {
 }
 document.querySelectorAll(".swatch").forEach((b) => b.addEventListener("click", () => applyTheme(b.dataset.pick)));
 if (document.querySelector(".swatch")) {
-  let saved = "gold", mode = "light";
+  let saved = "purple", mode = "light";
   try {
     saved = localStorage.getItem("loomi-color") || saved;
     mode = localStorage.getItem("loomi-web-theme") || mode;
   } catch {}
-  applyTheme(["gold", "silver", "rose"].includes(saved) ? saved : "gold");
+  applyTheme(["purple", "blue", "green"].includes(saved) ? saved : "purple");
   if (mode === "dark") try { localStorage.setItem("loomi-web-theme", "dark"); } catch {}
 }
 

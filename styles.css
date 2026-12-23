@@ -174,3 +174,38 @@ body.dark[data-theme=teal]{--pri:#80d5d4;--on-pri:#003737;--pc:#004f4f;--sc:#324
 .nav-rail-top{grid-column:1}.nav-rail-bottom{grid-column:3;gap:12px}
 #new-chat{bottom:calc(140px + env(safe-area-inset-bottom))}
 }
+
+/* Minimal style: flat surfaces, hairlines, one theme colour */
+body.light{--surface:#fff;--cont:#f6f6f7;--high:#f1f1f3;--wash:#fff}
+.app-shell{gap:0;padding:0}
+.sidebar,.chat-panel{border-radius:0}
+.sidebar,.chat-header{border:0 solid var(--high)}
+.sidebar{border-inline-width:1px}
+.chat-header{background:var(--surface);border-bottom-width:1px}
+.nav-rail{background:var(--surface)}
+.preview-notice{margin:0}
+svg.ms,.empty-state svg{color:var(--pri);stroke-width:1.5}
+.send-button svg.ms{color:var(--on-pri)}
+#new-chat{width:44px;height:44px;border-radius:50%;box-shadow:none;background:var(--pc)}
+#new-chat svg{color:var(--on-pc)}
+.search-box{height:46px;background:var(--cont)}
+.pill-item,.pill-item.active{background:none;border-radius:999px}
+.pill-item.active{background:var(--pc);color:var(--on-pc)}
+.pill-item.active::before{content:none}
+.conversation.selected{background:var(--cont)}
+.swatches{background:none}
+.swatch{width:18px;height:18px;background:var(--a)}
+.swatch i{display:none}
+.swatches{gap:14px}
+.message-bubble{border-radius:18px}
+.composer,.mine .message-bubble{box-shadow:none}
+.composer{background:var(--cont)}
+.send-button{width:44px;height:44px;border-radius:50%}
+.empty-state h1{font-weight:400;color:var(--on)}
+@media(max-width:760px){
+.sidebar{border:0}
+.nav-rail{border-top:1px solid var(--high)}
+.swatch{width:22px;height:22px}
+.swatches{gap:20px}
+#new-chat{width:56px;height:56px}
+}

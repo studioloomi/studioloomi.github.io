@@ -1,131 +1,131 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Loomi 2027 — Next-Gen Web & Desktop Messaging Workspace.">
-  <title>Loomi 2027 — Messaging Workspace</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded&icon_names=arrow_back,attach_file,chat,dark_mode,edit_square,logout,photo_library,search,send&display=block">
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="app.js"></script>
-</head>
-<body class="light">
-<!-- Main 2027 Desktop Messaging Shell (Only Messaging UI) -->
-<main class="app-shell" id="app-shell">
-  <!-- Left Navigation Rail (2027 Ultra-Modern Style) -->
-  <nav class="nav-rail" aria-label="Navigation Rail">
-    <div class="nav-rail-top">
-      <div class="rail-brand" title="Loomi 2027"><img src="favicon.svg" alt="Loomi" width="44" height="44"></div>
-      <div class="rail-divider"></div>
-      <button class="rail-item active" id="rail-chats" type="button" title="Chats" aria-label="Chats">
-        <span class="ms" aria-hidden="true">chat</span>
-        <span class="rail-badge" id="rail-unread-badge" hidden>0</span>
-      </button>
-    </div>
-    <div class="nav-rail-bottom">
-      <div class="swatches"><button class="swatch" type="button" data-pick="mint" title="Mint theme" aria-label="Mint theme"></button><button class="swatch" type="button" data-pick="blue" title="Blue theme" aria-label="Blue theme"></button><button class="swatch" type="button" data-pick="purple" title="Purple theme" aria-label="Purple theme"></button><button class="swatch" type="button" data-pick="peach" title="Peach theme" aria-label="Peach theme"></button></div>
-      <button class="rail-item" id="theme-toggle" type="button" title="Switch Theme" aria-label="Switch Theme">
-        <span class="ms" aria-hidden="true">dark_mode</span>
-      </button>
-      <button class="rail-item" id="sign-out" type="button" title="Sign Out" aria-label="Sign Out">
-        <span class="ms" aria-hidden="true">logout</span>
-      </button>
-      <div class="rail-avatar profile-avatar avatar-you" id="current-avatar" title="Profile" aria-hidden="true">?</div>
-    </div>
-  </nav>
-
-  <!-- Sidebar Conversations List -->
-  <aside class="sidebar" aria-label="Conversations">
-    <header class="sidebar-header">
-      <h1 class="sidebar-title">Messages</h1>
-      <div class="sidebar-actions">
-        <button class="icon-button" id="new-chat" type="button" title="New Conversation" aria-label="New Conversation">
-          <span class="ms" aria-hidden="true">edit_square</span>
-        </button>
-      </div>
-    </header>
-
-    <div class="search-box">
-      <span class="ms" aria-hidden="true">search</span>
-      <input id="search" type="search" placeholder="Search contacts & chats…" autocomplete="off" aria-label="Search conversations">
-      <kbd class="shortcut-kbd">/</kbd>
-    </div>
-
-    <!-- Filter Pills -->
-    <div class="filter-pills" role="tablist" aria-label="Chat filters">
-      <button class="pill-item active" id="filter-all" type="button" role="tab" aria-selected="true">All</button>
-      <button class="pill-item" id="filter-unread" type="button" role="tab" aria-selected="false">Unread</button>
-      <button class="pill-item" id="filter-online" type="button" role="tab" aria-selected="false">Online</button>
-    </div>
-
-    <div class="section-heading">
-      <span>CONVERSATIONS</span>
-      <span class="online-label"><i aria-hidden="true"></i> <span id="online-count">0 online</span></span>
-    </div>
-
-    <nav class="conversation-list" id="conversation-list" aria-label="Message list"></nav>
-
-    <div class="sidebar-footer" hidden>
-      <div class="profile-copy">
-        <strong id="current-name">Loading profile</strong>
-        <span id="current-email">Connecting</span>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Main 2027 Chat Panel -->
-  <section class="chat-panel" aria-label="Chat">
-    <header class="chat-header">
-      <button class="icon-button back-button" id="back-button" type="button" aria-label="Back to conversations">
-        <span class="ms" aria-hidden="true">arrow_back</span>
-      </button>
-      <div class="avatar header-avatar" id="header-avatar" aria-hidden="true"></div>
-      <div class="header-person">
-        <strong id="chat-name">Select a contact</strong>
-        <span id="chat-presence"></span>
-      </div>
-      <div class="header-actions">
-        <button class="icon-button" id="media-button" type="button" title="Show photos only" aria-label="Show photos only" aria-pressed="false"><span class="ms" aria-hidden="true">photo_library</span></button>
-      </div>
-    </header>
-
-    <div class="preview-notice" id="connection-notice" role="status" aria-live="polite">
-      <span class="lock-shield" aria-hidden="true">●</span>
-      <p><strong id="connection-title">Connected to Loomi</strong> — <span id="connection-copy">Messages sync across your devices.</span></p>
-    </div>
-
-    <div class="message-area" id="message-area" aria-live="polite">
-      <div class="empty-state" id="empty-state">
-        <div class="empty-2027-art" aria-hidden="true">
-          <svg width="68" height="68" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><circle cx="9" cy="10" r="1"/><circle cx="12" cy="10" r="1"/><circle cx="15" cy="10" r="1"/></svg>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Loomi 2027 — Next-Gen Web & Desktop Messaging Workspace.">
+    <title>Loomi 2027 — Messaging Workspace</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded&icon_names=arrow_back,attach_file,chat,dark_mode,edit_square,logout,photo_library,search,send&display=block">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body class="light">
+    <!-- Main 2027 Desktop Messaging Shell (Only Messaging UI) -->
+    <main class="app-shell" id="app-shell">
+      <!-- Left Navigation Rail (2027 Ultra-Modern Style) -->
+      <nav class="nav-rail" aria-label="Navigation Rail">
+        <div class="nav-rail-top">
+          <div class="rail-brand" title="Loomi 2027"><img src="favicon.svg" alt="Loomi" width="30" height="30"></div>
+          <div class="rail-divider"></div>
+          <button class="rail-item active" id="rail-chats" type="button" title="Chats" aria-label="Chats">
+            <span class="ms" aria-hidden="true">chat</span>
+            <span class="rail-badge" id="rail-unread-badge" hidden>0</span>
+          </button>
+          </div>
+        <div class="nav-rail-bottom">
+<div class="swatches"><button class="swatch" type="button" data-pick="gold" title="Gold theme" aria-label="Gold theme"></button><button class="swatch" type="button" data-pick="silver" title="Silver theme" aria-label="Silver theme"></button><button class="swatch" type="button" data-pick="rose" title="Rose gold theme" aria-label="Rose gold theme"></button></div>
+          <button class="rail-item" id="theme-toggle" type="button" title="Switch Theme" aria-label="Switch Theme">
+            <span class="ms" aria-hidden="true">dark_mode</span>
+          </button>
+          <button class="rail-item" id="sign-out" type="button" title="Sign Out" aria-label="Sign Out">
+            <span class="ms" aria-hidden="true">logout</span>
+          </button>
+          <div class="rail-avatar profile-avatar avatar-you" id="current-avatar" title="Profile" aria-hidden="true">?</div>
         </div>
-        <h1>Loomi 2027</h1>
-        <p>Select a contact from the sidebar to open your conversation.</p>
+      </nav>
 
-      </div>
-      <div class="message-thread" id="message-thread" hidden></div>
-    </div>
+      <!-- Sidebar Conversations List -->
+      <aside class="sidebar" aria-label="Conversations">
+        <header class="sidebar-header">
+          <h1 class="sidebar-title">Messages</h1>
+          <div class="sidebar-actions">
+            <button class="icon-button" id="new-chat" type="button" title="New Conversation" aria-label="New Conversation">
+              <span class="ms" aria-hidden="true">edit_square</span>
+            </button>
+          </div>
+        </header>
 
-    <form class="composer" id="composer">
-      <button class="icon-button composer-icon-btn" id="photo-button" type="button" title="Attach image or file" aria-label="Attach image or file" disabled>
-        <span class="ms" aria-hidden="true">attach_file</span>
-      </button>
-      <input class="sr-only" id="photo-input" type="file" accept="image/*">
+        <div class="search-box">
+          <span class="ms" aria-hidden="true">search</span>
+          <input id="search" type="search" placeholder="Search contacts & chats…" autocomplete="off" aria-label="Search conversations">
+          <kbd class="shortcut-kbd">/</kbd>
+        </div>
 
-      <label class="composer-input">
-        <span class="sr-only">Write a message</span>
-        <input id="message-input" type="text" maxlength="10000" placeholder="Write a message…" disabled autocomplete="off">
-      </label>
+        <!-- Filter Pills -->
+        <div class="filter-pills" role="tablist" aria-label="Chat filters">
+          <button class="pill-item active" id="filter-all" type="button" role="tab" aria-selected="true">All</button>
+          <button class="pill-item" id="filter-unread" type="button" role="tab" aria-selected="false">Unread</button>
+          <button class="pill-item" id="filter-online" type="button" role="tab" aria-selected="false">Online</button>
+        </div>
 
-      <button class="send-button" id="send-button" type="submit" title="Send message" aria-label="Send message" disabled>
-        <span class="ms" aria-hidden="true">send</span>
-      </button>
-    </form>
-  </section>
-</main>
+        <div class="section-heading">
+          <span>CONVERSATIONS</span>
+          <span class="online-label"><i aria-hidden="true"></i> <span id="online-count">0 online</span></span>
+        </div>
+
+        <nav class="conversation-list" id="conversation-list" aria-label="Message list"></nav>
+
+        <div class="sidebar-footer" hidden>
+          <div class="profile-copy">
+            <strong id="current-name">Loading profile</strong>
+            <span id="current-email">Connecting</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main 2027 Chat Panel -->
+      <section class="chat-panel" aria-label="Chat">
+        <header class="chat-header">
+          <button class="icon-button back-button" id="back-button" type="button" aria-label="Back to conversations">
+            <span class="ms" aria-hidden="true">arrow_back</span>
+          </button>
+          <div class="avatar header-avatar" id="header-avatar" aria-hidden="true"></div>
+          <div class="header-person">
+            <strong id="chat-name">Select a contact</strong>
+            <span id="chat-presence"></span>
+          </div>
+          <div class="header-actions">
+            <button class="icon-button" id="media-button" type="button" title="Show photos only" aria-label="Show photos only" aria-pressed="false"><span class="ms" aria-hidden="true">photo_library</span></button>
+            </div>
+        </header>
+
+        <div class="preview-notice" id="connection-notice" role="status" aria-live="polite">
+          <span class="lock-shield" aria-hidden="true">●</span>
+          <p><strong id="connection-title">Connected to Loomi</strong> — <span id="connection-copy">Messages sync across your devices.</span></p>
+        </div>
+
+        <div class="message-area" id="message-area" aria-live="polite">
+          <div class="empty-state" id="empty-state">
+            <div class="empty-2027-art" aria-hidden="true">
+              <svg width="68" height="68" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><circle cx="9" cy="10" r="1"/><circle cx="12" cy="10" r="1"/><circle cx="15" cy="10" r="1"/></svg>
+            </div>
+            <h1>Loomi 2027</h1>
+            <p>Select a contact from the sidebar to open your conversation.</p>
+            
+          </div>
+          <div class="message-thread" id="message-thread" hidden></div>
+        </div>
+
+        <form class="composer" id="composer">
+          <button class="icon-button composer-icon-btn" id="photo-button" type="button" title="Attach image or file" aria-label="Attach image or file" disabled>
+            <span class="ms" aria-hidden="true">attach_file</span>
+          </button>
+          <input class="sr-only" id="photo-input" type="file" accept="image/*">
+
+          <label class="composer-input">
+            <span class="sr-only">Write a message</span>
+            <input id="message-input" type="text" maxlength="10000" placeholder="Write a message…" disabled autocomplete="off">
+          </label>
+
+          <button class="send-button" id="send-button" type="submit" title="Send message" aria-label="Send message" disabled>
+            <span class="ms" aria-hidden="true">send</span>
+          </button>
+        </form>
+      </section>
+    </main>
 <dialog id="viewer" aria-label="Photo"><img alt="Shared photo"></dialog>
-</body>
+  </body>
 </html>

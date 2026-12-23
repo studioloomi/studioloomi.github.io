@@ -1029,12 +1029,12 @@ function applyTheme(name) {
 }
 document.querySelectorAll(".swatch").forEach((b) => b.addEventListener("click", () => applyTheme(b.dataset.pick)));
 if (document.querySelector(".swatch")) {
-  let saved = "mint", mode = "light";
+  let saved = "gold", mode = "light";
   try {
     saved = localStorage.getItem("loomi-color") || saved;
     mode = localStorage.getItem("loomi-web-theme") || mode;
   } catch {}
-  applyTheme(saved);
+  applyTheme(["gold", "silver", "rose"].includes(saved) ? saved : "gold");
   if (mode === "dark") try { localStorage.setItem("loomi-web-theme", "dark"); } catch {}
 }
 

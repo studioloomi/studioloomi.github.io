@@ -1039,7 +1039,7 @@ if (document.querySelector(".swatch")) {
     saved = localStorage.getItem("loomi-color") || saved;
     mode = localStorage.getItem("loomi-web-theme") || mode;
   } catch {}
-  applyTheme(["purple", "blue", "green"].includes(saved) ? saved : "purple");
+  applyTheme(["purple", "blue", "green", "red", "orange", "teal"].includes(saved) ? saved : "purple");
   if (mode === "dark") try { localStorage.setItem("loomi-web-theme", "dark"); } catch {}
 }
 

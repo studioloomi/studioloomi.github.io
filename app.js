@@ -258,6 +258,7 @@ function safeImageSource(value) {
   if (typeof value !== "string") return null;
   if (/^https:\/\//i.test(value)) return value;
   if (/^data:image\/(?:jpeg|png|webp);base64,/i.test(value)) return value;
+  if (/^\/9j\/[A-Za-z0-9+\/=\s]+$/.test(value)) return `data:image/jpeg;base64,${value.replace(/\s/g, "")}`;
   return null;
 }
 
@@ -298,12 +299,33 @@ function formatRelativeTime(timestamp) {
   return `${Math.floor(hours / 24)}d`;
 }
 
+function lastSeenText(user) {
+  const ago = formatRelativeTime(user.lastSeen);
+  if (!ago) return "offline";
+  return ago === "now" ? "last seen just now" : `last seen ${ago} ago`;
+}
+
+// Unread is tracked on this device: newest incoming message vs. last one opened here.
+function readSeen() {
+  try { return JSON.parse(localStorage.getItem(`loomi-seen-${currentUser?.uid}`)) || {}; } catch { return {}; }
+}
+function markSeen(uid) {
+  const time = Number(latestMessages.get(uid)?.timestamp);
+  if (!time) return;
+  try { localStorage.setItem(`loomi-seen-${currentUser.uid}`, JSON.stringify({ ...readSeen(), [uid]: time })); } catch {}
+}
+function isUnread(user) {
+  const latest = latestMessages.get(user.uid);
+  if (!latest || latest.senderId === currentUser?.uid || user.uid === activeContact?.uid) return false;
+  return Number(latest.timestamp) > (readSeen()[user.uid] || 0);
+}
+
 function conversationPreview(user) {
   const latest = latestMessages.get(user.uid);
   if (!latest) return isOnline(user) ? "Online" : "Offline";
   const text = getDecryptedMessage(latest.message);
   const isMine = latest.senderId === currentUser?.uid;
-  const prefix = isMine ? "✓✓ " : "";
+  const prefix = isMine ? "You: " : "";
   if (text.startsWith("img:")) return `${prefix}📷 Photo`;
   return `${prefix}${text}`;
 }
@@ -345,14 +367,15 @@ function renderConversations() {
   const visibleContacts = contacts
     .filter((user) => {
       const nameMatches = user.name.toLocaleLowerCase().includes(query);
-      if (activeFilter === "unread" || activeFilter === "online") return nameMatches && isOnline(user);
+      if (activeFilter === "unread") return nameMatches && isUnread(user);
+      if (activeFilter === "online") return nameMatches && isOnline(user);
       return nameMatches;
     })
     .sort((left, right) => {
       const onlineDifference = Number(isOnline(right)) - Number(isOnline(left));
       const leftTime = Number(latestMessages.get(left.uid)?.timestamp) || 0;
       const rightTime = Number(latestMessages.get(right.uid)?.timestamp) || 0;
-      return onlineDifference || rightTime - leftTime;
+      return rightTime - leftTime || onlineDifference;
     });
 
   const onlineEl = document.querySelector("#online-count");
@@ -373,7 +396,7 @@ function renderConversations() {
 
   for (const user of visibleContacts) {
     const button = document.createElement("button");
-    button.className = `conversation${user.uid === activeContact?.uid ? " selected" : ""}`;
+    button.className = `conversation${user.uid === activeContact?.uid ? " selected" : ""}${isUnread(user) ? " unread" : ""}`;
     button.type = "button";
     button.setAttribute("aria-label", `Open chat with ${user.name}`);
     button.setAttribute("aria-current", user.uid === activeContact?.uid ? "true" : "false");
@@ -412,6 +435,12 @@ function renderConversations() {
   }
 
   list.replaceChildren(fragment);
+  const badge = document.querySelector("#rail-unread-badge");
+  if (badge) {
+    const count = contacts.filter(isUnread).length;
+    badge.textContent = count;
+    badge.hidden = !count;
+  }
 }
 
 function formatDay(timestamp) {
@@ -500,8 +529,8 @@ function renderMessages() {
 
     if (isMine) {
       const tick = document.createElement("span");
-      tick.className = `message-tick ${message.pending ? "" : "read"}`;
-      tick.textContent = message.pending ? "✓" : "✓✓";
+      tick.className = `message-tick ${message.pending ? "" : "sent"}`;
+      tick.textContent = message.pending ? "…" : "✓";
       meta.append(tick);
     }
 
@@ -523,11 +552,12 @@ function openChat(uid) {
   if (!contact || !currentUser || !database) return;
 
   activeContact = contact;
+  markSeen(uid);
   messages = [];
   if (emptyState) emptyState.hidden = true;
   if (thread) thread.hidden = false;
   if (chatName) chatName.textContent = contact.name;
-  if (chatPresence) chatPresence.textContent = isOnline(contact) ? "online" : "last seen recently";
+  if (chatPresence) chatPresence.textContent = isOnline(contact) ? "online" : lastSeenText(contact);
   updateHeaderAvatar(contact);
   if (messageInput) {
     messageInput.disabled = false;
@@ -557,6 +587,8 @@ function openChat(uid) {
         .filter((message) => message && typeof message.message === "string")
         .sort((left, right) => (Number(left.timestamp) || 0) - (Number(right.timestamp) || 0));
       renderMessages();
+      markSeen(uid);
+      renderConversations();
     },
     (error) => {
       console.error("Loomi chat listener failed.", error);
@@ -639,7 +671,7 @@ function subscribeToContacts(uid) {
       if (activeContact) {
         activeContact = contacts.find((user) => user.uid === activeContact.uid) || activeContact;
         if (chatName) chatName.textContent = activeContact.name;
-        if (chatPresence) chatPresence.textContent = isOnline(activeContact) ? "online" : "last seen recently";
+        if (chatPresence) chatPresence.textContent = isOnline(activeContact) ? "online" : lastSeenText(activeContact);
         updateHeaderAvatar(activeContact);
       }
       renderConversations();
@@ -691,7 +723,7 @@ async function enterSession(user, generation) {
   renderProfile(user);
   renderConversations();
   if (chatName) chatName.textContent = "Select a contact";
-  if (chatPresence) chatPresence.textContent = "Loomi 2027 Encrypted Workspace";
+  if (chatPresence) chatPresence.textContent = "";
   if (emptyState) emptyState.hidden = false;
   if (thread) thread.hidden = true;
   if (messageInput) {
@@ -700,7 +732,7 @@ async function enterSession(user, generation) {
   }
   if (sendButton) sendButton.disabled = true;
   if (photoButton) photoButton.disabled = true;
-  setConnectionStatus("Connected to Loomi", "256-bit encrypted messaging across Android, iOS, and Web.");
+  setConnectionStatus("Connected to Loomi", "Messages sync across your devices.");
 
   try {
     const userRef = databaseSdk.ref(database, `users/${user.uid}`);
@@ -966,6 +998,10 @@ async function initializeLoomi() {
 }
 
 // Global Event Listeners
+document.querySelector("#media-button")?.addEventListener("click", (event) => {
+  const on = thread.classList.toggle("photos-only");
+  event.currentTarget.setAttribute("aria-pressed", String(on));
+});
 if (search) search.addEventListener("input", renderConversations);
 if (composer) composer.addEventListener("submit", handleSendText);
 

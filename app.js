@@ -40,6 +40,7 @@ let previewUnsubscribers = new Map();
 let latestMessages = new Map();
 let authGeneration = 0;
 let sending = false;
+const chatCache = new Map();
 let activeFilter = "all"; // "all" | "unread" | "online"
 let authInitPromise = null;
 let authInitError = null;
@@ -200,7 +201,7 @@ async function loadFirebaseConfig() {
 
   for (const url of configUrls) {
     try {
-      const response = await fetch(url, { cache: "no-store" });
+      const response = await fetch(url);
       if (!response.ok) {
         lastError = new Error(`Firebase client settings returned HTTP ${response.status}.`);
         continue;
@@ -559,7 +560,7 @@ function openChat(uid) {
 
   activeContact = contact;
   markSeen(uid);
-  messages = [];
+  messages = chatCache.get(uid) || [];
   if (emptyState) emptyState.hidden = true;
   if (thread) thread.hidden = false;
   if (chatName) chatName.textContent = contact.name;
@@ -595,6 +596,7 @@ function openChat(uid) {
       messages = Object.values(value)
         .filter((message) => message && typeof message.message === "string")
         .sort((left, right) => (Number(left.timestamp) || 0) - (Number(right.timestamp) || 0));
+      chatCache.set(uid, messages);
       renderMessages();
       markSeen(uid);
       renderConversations();
@@ -679,6 +681,7 @@ function subscribeToContacts(uid) {
     databaseSdk.ref(database, "users"),
     (snapshot) => {
       contacts = normalizeContacts(snapshot, uid);
+      try { localStorage.setItem(`loomi-contacts-${uid}`, JSON.stringify(contacts)); } catch {}
       subscribeToChatPreviews(uid);
       if (activeContact) {
         activeContact = contacts.find((user) => user.uid === activeContact.uid) || activeContact;
@@ -739,6 +742,7 @@ async function enterSession(user, generation) {
 
   if (appShell) appShell.hidden = false;
   renderProfile(user);
+  try { contacts = JSON.parse(localStorage.getItem(`loomi-contacts-${user.uid}`)) || []; } catch { contacts = []; }
   renderConversations();
   if (chatName) chatName.textContent = "Select a contact";
   if (chatPresence) chatPresence.textContent = "";
@@ -751,6 +755,8 @@ async function enterSession(user, generation) {
   if (sendButton) sendButton.disabled = true;
   if (photoButton) photoButton.disabled = true;
   setConnectionStatus("Connected to Loomi", "Messages sync across your devices.");
+
+  subscribeToContacts(user.uid);
 
   try {
     const userRef = databaseSdk.ref(database, `users/${user.uid}`);
@@ -770,7 +776,6 @@ async function enterSession(user, generation) {
     await databaseSdk.update(userRef, updates);
     if (generation !== authGeneration) return;
 
-    subscribeToContacts(user.uid);
     connectPresence(user.uid);
   } catch (error) {
     console.error("Loomi account data could not be loaded.", error);
@@ -975,6 +980,8 @@ async function signOut() {
   }
   try {
     await authSdk.signOut(auth);
+    chatCache.clear();
+    try { localStorage.removeItem(`loomi-contacts-${uid}`); } catch {}
     window.location.href = "index.html";
   } catch (error) {
     console.error("Loomi sign-out failed.", error);
@@ -997,11 +1004,9 @@ async function initializeLoomi() {
     auth = authSdk.getAuth(firebaseApp);
     database = databaseSdk.getDatabase(firebaseApp);
 
-    // Set browser session persistence for user privacy
+    // Stay signed in until the user taps Sign out
     try {
-      if (authSdk.browserSessionPersistence) {
-        await authSdk.setPersistence(auth, authSdk.browserSessionPersistence);
-      }
+      await authSdk.setPersistence(auth, authSdk.browserLocalPersistence);
     } catch (pErr) {
       console.warn("Session persistence note:", pErr);
     }

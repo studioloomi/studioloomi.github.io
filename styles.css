@@ -142,3 +142,27 @@ body .mine .message-bubble{background:var(--metal);color:#17120c}
 .swatch{width:24px;height:24px}
 .rail-item{width:40px;height:40px}
 }
+
+/* Theme colour fills the screen */
+body.light{--wash:var(--metal)}
+body.light .chat-header,body.light .sidebar-header{background:linear-gradient(135deg,var(--m2),var(--m1))}
+body.light .sidebar-header{margin-bottom:12px}
+body.light .chat-panel{background:var(--soft)}
+
+/* Desktop: side bar, themes in the exact centre */
+.nav-rail{display:grid;grid-template-rows:1fr auto 1fr;justify-items:center}
+.nav-rail-top{align-self:start}.nav-rail-bottom{align-self:end}
+.swatches{margin:0;align-items:center}
+@media(max-width:760px){
+.nav-rail{grid-template-rows:auto;grid-template-columns:1fr auto 1fr;align-items:center;border-top:2px solid var(--m1)}
+.nav-rail-top{justify-self:start;align-self:center}
+.nav-rail-bottom{justify-self:end;align-self:center}
+}
+.nav-rail{grid-template-columns:100%}@media(max-width:760px){.nav-rail{grid-template-columns:1fr auto 1fr}}
+@media(max-width:760px){.nav-rail-bottom{gap:4px}.rail-avatar{width:34px;height:34px}.rail-item{width:40px;height:40px}}
+
+/* All borders white */
+*,*::before,*::after{border-color:#fff!important}
+.search-box:focus-within,.composer:focus-within{box-shadow:0 0 0 3px #fff}
+.swatch[aria-pressed=true]{box-shadow:0 0 0 3px #fff;transform:scale(1.15)}
+.conversation.selected{box-shadow:none}

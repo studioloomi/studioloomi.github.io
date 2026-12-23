@@ -8,9 +8,11 @@
     <title>Loomi 2027 — Messaging Workspace</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded&icon_names=arrow_back,attach_file,chat,dark_mode,edit_square,logout,photo_library,search,send&display=block">
-    <link rel="stylesheet" href="styles.css">
-    <script type="module" src="app.js"></script>
+    <link rel="stylesheet" href="styles.css?v=5">
+    <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js">
+    <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js">
+    <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js">
+    <script type="module" src="app.js?v=5"></script>
   </head>
   <body class="light">
     <!-- Main 2027 Desktop Messaging Shell (Only Messaging UI) -->
@@ -21,17 +23,18 @@
           <div class="rail-brand" title="Loomi 2027"><img src="favicon.svg" alt="Loomi" width="30" height="30"></div>
           <div class="rail-divider"></div>
           <button class="rail-item active" id="rail-chats" type="button" title="Chats" aria-label="Chats">
-            <span class="ms" aria-hidden="true">chat</span>
+            <svg class="ms" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H8l-4 4z"/></svg>
             <span class="rail-badge" id="rail-unread-badge" hidden>0</span>
           </button>
           </div>
-        <div class="nav-rail-bottom">
-<div class="swatches"><button class="swatch" type="button" data-pick="gold" title="Gold theme" aria-label="Gold theme"></button><button class="swatch" type="button" data-pick="silver" title="Silver theme" aria-label="Silver theme"></button><button class="swatch" type="button" data-pick="rose" title="Rose gold theme" aria-label="Rose gold theme"></button></div>
+        <div class="swatches"><button class="swatch" type="button" data-pick="gold" title="Gold theme" aria-label="Gold theme"></button><button class="swatch" type="button" data-pick="silver" title="Silver theme" aria-label="Silver theme"></button><button class="swatch" type="button" data-pick="rose" title="Rose gold theme" aria-label="Rose gold theme"></button></div>
+<div class="nav-rail-bottom">
+
           <button class="rail-item" id="theme-toggle" type="button" title="Switch Theme" aria-label="Switch Theme">
-            <span class="ms" aria-hidden="true">dark_mode</span>
+            <svg class="ms" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/></svg>
           </button>
           <button class="rail-item" id="sign-out" type="button" title="Sign Out" aria-label="Sign Out">
-            <span class="ms" aria-hidden="true">logout</span>
+            <svg class="ms" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H4v16h6M15 8l4 4-4 4M19 12H9"/></svg>
           </button>
           <div class="rail-avatar profile-avatar avatar-you" id="current-avatar" title="Profile" aria-hidden="true">?</div>
         </div>
@@ -43,13 +46,13 @@
           <h1 class="sidebar-title">Messages</h1>
           <div class="sidebar-actions">
             <button class="icon-button" id="new-chat" type="button" title="New Conversation" aria-label="New Conversation">
-              <span class="ms" aria-hidden="true">edit_square</span>
+              <svg class="ms" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5H4v15h15v-7M17 3l4 4-9 9H8v-4z"/></svg>
             </button>
           </div>
         </header>
 
         <div class="search-box">
-          <span class="ms" aria-hidden="true">search</span>
+          <svg class="ms" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"/></svg>
           <input id="search" type="search" placeholder="Search contacts & chats…" autocomplete="off" aria-label="Search conversations">
           <kbd class="shortcut-kbd">/</kbd>
         </div>
@@ -80,7 +83,7 @@
       <section class="chat-panel" aria-label="Chat">
         <header class="chat-header">
           <button class="icon-button back-button" id="back-button" type="button" aria-label="Back to conversations">
-            <span class="ms" aria-hidden="true">arrow_back</span>
+            <svg class="ms" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>
           </button>
           <div class="avatar header-avatar" id="header-avatar" aria-hidden="true"></div>
           <div class="header-person">
@@ -88,7 +91,7 @@
             <span id="chat-presence"></span>
           </div>
           <div class="header-actions">
-            <button class="icon-button" id="media-button" type="button" title="Show photos only" aria-label="Show photos only" aria-pressed="false"><span class="ms" aria-hidden="true">photo_library</span></button>
+            <button class="icon-button" id="media-button" type="button" title="Show photos only" aria-label="Show photos only" aria-pressed="false"><svg class="ms" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 17l5-5 4 4 3-3 4 4"/></svg></button>
             </div>
         </header>
 
@@ -111,7 +114,7 @@
 
         <form class="composer" id="composer">
           <button class="icon-button composer-icon-btn" id="photo-button" type="button" title="Attach image or file" aria-label="Attach image or file" disabled>
-            <span class="ms" aria-hidden="true">attach_file</span>
+            <svg class="ms" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11l-8 8a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8"/></svg>
           </button>
           <input class="sr-only" id="photo-input" type="file" accept="image/*">
 
@@ -121,7 +124,7 @@
           </label>
 
           <button class="send-button" id="send-button" type="submit" title="Send message" aria-label="Send message" disabled>
-            <span class="ms" aria-hidden="true">send</span>
+            <svg class="ms" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4l18 8-18 8 3-8zM6 12h8"/></svg>
           </button>
         </form>
       </section>
